@@ -1,0 +1,3 @@
+import React from 'react'
+import { ResponsiveContainer, LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ReferenceLine } from 'recharts'
+export default function MacroChart({ series }){return <div className="h-64"><ResponsiveContainer width="100%" height="100%"><LineChart data={series} margin={{top:5,right:10,left:0,bottom:0}}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="label"/><YAxis domain={[0,100]}/><Tooltip/><Legend/><ReferenceLine y={85} strokeDasharray="4 4"/>{Object.keys(series[0]||{}).filter(k=>k!=='label').map(k=>(<Line key={k} type="monotone" dataKey={k} dot={false}/>))}</LineChart></ResponsiveContainer></div>}
